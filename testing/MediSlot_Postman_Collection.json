@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "MediSlot Clinic Appointment Booking API (ITUE301 Set B)",
+    "_postman_id": "medislot-itue301-setb",
+    "description": "Complete Postman collection for all 8 required MediSlot REST API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "patientToken", "value": "" },
+    { "key": "doctorToken", "value": "" },
+    { "key": "doctorId", "value": "" },
+    { "key": "appointmentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Patient\",\n  \"email\": \"testpatient@medislot.demo\",\n  \"password\": \"Password123!\",\n  \"phone\": \"9876501234\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "2. Login (Patient or Doctor)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient1@medislot.demo\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "3. Get Doctors (Cache MISS/HIT)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/doctors",
+          "host": ["{{baseUrl}}"],
+          "path": ["doctors"]
+        }
+      }
+    },
+    {
+      "name": "4. Toggle Doctor Availability (Doctor Only)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{doctorToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/doctors/{{doctorId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["doctors", "{{doctorId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Book Appointment (Patient Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"date\": \"2026-12-20\",\n  \"timeSlot\": \"10:00\",\n  \"visitType\": \"video\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/appointments",
+          "host": ["{{baseUrl}}"],
+          "path": ["appointments"]
+        }
+      }
+    },
+    {
+      "name": "6. Get My Appointments (Patient Only)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/appointments/my",
+          "host": ["{{baseUrl}}"],
+          "path": ["appointments", "my"]
+        }
+      }
+    },
+    {
+      "name": "7. Cancel Appointment (Owner Only)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/appointments/{{appointmentId}}/cancel",
+          "host": ["{{baseUrl}}"],
+          "path": ["appointments", "{{appointmentId}}", "cancel"]
+        }
+      }
+    },
+    {
+      "name": "8. Update Appointment Status (Doctor Only)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{doctorToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"checked-in\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["appointments", "{{appointmentId}}", "status"]
+        }
+      }
+    }
+  ]
+}

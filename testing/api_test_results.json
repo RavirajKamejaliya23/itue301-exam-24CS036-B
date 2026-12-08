@@ -1,0 +1,198 @@
+{
+  "summary": "34/34 passed",
+  "cacheTimings": [
+    {
+      "pair": 1,
+      "missHeader": "MISS",
+      "missMs": 2.85,
+      "hitHeader": "HIT",
+      "hitMs": 1.05
+    },
+    {
+      "pair": 2,
+      "missHeader": "MISS",
+      "missMs": 1.85,
+      "hitHeader": "HIT",
+      "hitMs": 0.64
+    },
+    {
+      "pair": 3,
+      "missHeader": "MISS",
+      "missMs": 1.63,
+      "hitHeader": "HIT",
+      "hitMs": 0.7
+    }
+  ],
+  "results": [
+    {
+      "name": "Register valid patient & force role=patient",
+      "passed": true,
+      "details": "status=201, role=patient"
+    },
+    {
+      "name": "Register duplicate email -> 409",
+      "passed": true,
+      "details": "status=409"
+    },
+    {
+      "name": "Mongoose ValidationError on invalid phone -> 400",
+      "passed": true,
+      "details": "status=400, message=Phone number must be exactly 10 digits"
+    },
+    {
+      "name": "Invalid login credentials -> 401",
+      "passed": true,
+      "details": "status=401"
+    },
+    {
+      "name": "Valid patient1 login -> 200 & JWT",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "Valid patient2 login -> 200",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "Valid doctor login -> 200 & JWT",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "Missing auth token -> 401",
+      "passed": true,
+      "details": "status=401"
+    },
+    {
+      "name": "Invalid auth token -> 401",
+      "passed": true,
+      "details": "status=401"
+    },
+    {
+      "name": "Seeded doctors include available & unavailable",
+      "passed": true,
+      "details": "count=3"
+    },
+    {
+      "name": "Cache MISS/HIT headers & invalidation",
+      "passed": true,
+      "details": "[{\"pair\":1,\"missHeader\":\"MISS\",\"missMs\":2.85,\"hitHeader\":\"HIT\",\"hitMs\":1.05},{\"pair\":2,\"missHeader\":\"MISS\",\"missMs\":1.85,\"hitHeader\":\"HIT\",\"hitMs\":0.64},{\"pair\":3,\"missHeader\":\"MISS\",\"missMs\":1.63,\"hitHeader\":\"HIT\",\"hitMs\":0.7}]"
+    },
+    {
+      "name": "Patient accessing doctor endpoint -> 403",
+      "passed": true,
+      "details": "status=403"
+    },
+    {
+      "name": "Doctor accessing patient-only booking -> 403",
+      "passed": true,
+      "details": "status=403"
+    },
+    {
+      "name": "Invalid doctor ObjectId -> 400",
+      "passed": true,
+      "details": "status=400, msg=Invalid doctorId"
+    },
+    {
+      "name": "Invalid date -> 400",
+      "passed": true,
+      "details": "status=400, msg=Invalid calendar date"
+    },
+    {
+      "name": "Past date -> 400",
+      "passed": true,
+      "details": "status=400, msg=Appointment date cannot be in the past"
+    },
+    {
+      "name": "Invalid time slot -> 400",
+      "passed": true,
+      "details": "status=400, msg=Invalid timeSlot. Allowed slots: 09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30"
+    },
+    {
+      "name": "Invalid visit type -> 400",
+      "passed": true,
+      "details": "status=400, msg=Invalid visitType. Allowed types: in-person, video"
+    },
+    {
+      "name": "Booking unavailable doctor -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Booking nonexistent doctor -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Valid in-person booking (ignores client fee) -> 201",
+      "passed": true,
+      "details": "status=201, fee=800, apptNo=MS1796717735540765"
+    },
+    {
+      "name": "Valid video booking (80% fee) -> 201",
+      "passed": true,
+      "details": "status=201, fee=640, expected=640"
+    },
+    {
+      "name": "Duplicate active slot booking -> 409",
+      "passed": true,
+      "details": "status=409"
+    },
+    {
+      "name": "Simultaneous booking of same slot -> [201, 409]",
+      "passed": true,
+      "details": "statuses=[201,409]"
+    },
+    {
+      "name": "GET /appointments/my -> 200 & populated doctor",
+      "passed": true,
+      "details": "count=3"
+    },
+    {
+      "name": "Cancel another patient appointment -> 403",
+      "passed": true,
+      "details": "status=403"
+    },
+    {
+      "name": "Cancel own booked appointment -> 200",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "Cancel already cancelled appointment -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Rebook cancelled slot -> 201",
+      "passed": true,
+      "details": "status=201"
+    },
+    {
+      "name": "Skip status transition -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Valid transition booked -> checked-in -> 200",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "Backward status transition -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Cancel completed appointment -> 400",
+      "passed": true,
+      "details": "status=400"
+    },
+    {
+      "name": "Unknown API route -> 404",
+      "passed": true,
+      "details": "status=404"
+    }
+  ]
+}
