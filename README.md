@@ -279,12 +279,18 @@ With 3 backend instances behind a load balancer, `node-cache` becomes instance-l
 
 ---
 
-## Evidence & Remaining Manual Steps
+## Evidence Screenshots & Logs
 
-Saved evidence logs and build outputs are in `evidence/`:
-- `evidence/build_before_lazy.txt`
-- `evidence/build_after_lazy.txt`
-- `evidence/backend_console.log`
-- `testing/api_test_results.txt`
-
-Manual GUI screenshots required for final submission (Chrome DevTools Slow 3G, Postman GUI, MongoDB Compass, and browser UI) are listed in the completion summary and must be added to `evidence/` before final PDF submission.
+All mandatory evidence files are stored in `evidence/`:
+- `evidence/01_my_appointments.png` — MyAppointmentsPage with AppointmentCards, status badges, and filters
+- `evidence/02_booking_201.png` — Postman `POST /api/v1/appointments` returning HTTP 201
+- `evidence/03_duplicate_booking_409.png` — Postman duplicate slot booking returning HTTP 409
+- `evidence/04_build_before_lazy.png` & `evidence/build_before_lazy.txt` — Production build before lazy loading
+- `evidence/05_build_after_lazy.png` & `evidence/build_after_lazy.txt` — Production build showing separate `DoctorPanel` chunk
+- `evidence/06_network_before_doctor.png` — DevTools Network tab (Slow 3G) before opening `/doctor`
+- `evidence/07_network_doctor_chunk.png` — DevTools Network tab (Slow 3G) loading `DoctorPanel` chunk on `/doctor`
+- `evidence/08_cache_miss.png` — Postman `X-Cache: MISS` header
+- `evidence/09_cache_hit.png` — Postman `X-Cache: HIT` header
+- `evidence/10_async_reminder.png` & `evidence/backend_console.log` — `POST` response logged before `[REMINDER] done`
+- `evidence/11_mongodb_appointment.png` — MongoDB Compass showing saved `Appointment` document
+- `testing/api_test_results.txt` — Automated 34/34 API & concurrency test results
